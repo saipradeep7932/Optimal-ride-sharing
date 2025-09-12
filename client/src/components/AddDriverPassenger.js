@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-
+const baseUrl = process.env.REACT_APP_BACKEND_URL;
 const AddDriverPassenger = () => {
   const [type, setType] = useState('driver');
   const [name, setName] = useState('');
@@ -11,7 +11,7 @@ const AddDriverPassenger = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = `http://localhost:5000/api/${type === 'driver' ? 'drivers' : 'passengers'}`;
+      const url = `${baseUrl}/${type === 'driver' ? 'drivers' : 'passengers'}`;
       const response = await axios.post(url, { name, latitude: parseFloat(latitude), longitude: parseFloat(longitude) });
       setMessage(`${type} added: ${response.data.name}`);
       setName(''); setLatitude(''); setLongitude('');

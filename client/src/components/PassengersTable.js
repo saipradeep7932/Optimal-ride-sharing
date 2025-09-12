@@ -2,6 +2,10 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
+
+const baseUrl = process.env.REACT_APP_BACKEND_URL;
+
+
 const PassengersTable = () => {
   const [passengers, setPassengers] = useState([]);
 
@@ -11,7 +15,7 @@ const PassengersTable = () => {
 
   const fetchPassengers = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/passengers');
+      const res = await axios.get(`${baseUrl}/passengers`);
       setPassengers(res.data);
     } catch (err) {
       console.error(err);
@@ -21,7 +25,7 @@ const PassengersTable = () => {
   // Update name instantly in UI
   const handleNameChange = async (passenger, newName) => {
     try {
-      const res = await axios.patch(`http://localhost:5000/api/passengers/${passenger.id}`, { name: newName });
+      const res = await axios.patch(`${baseUrl}/passengers/${passenger.id}`, { name: newName });
       setPassengers(passengers.map(p => p.id === passenger.id ? res.data : p));
     } catch (err) {
       console.error("Error updating passenger name:", err);
@@ -30,7 +34,7 @@ const PassengersTable = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/passengers/${id}`);
+      await axios.delete(`${baseUrl}/passengers/${id}`);
       setPassengers(passengers.filter(p => p.id !== id));
     } catch (err) {
       console.error(err);

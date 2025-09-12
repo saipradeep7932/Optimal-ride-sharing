@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
+const baseUrl = process.env.REACT_APP_BACKEND_URL;
 const DriversTable = () => {
   const [drivers, setDrivers] = useState([]);
 
@@ -11,7 +12,7 @@ const DriversTable = () => {
 
   const fetchDrivers = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/drivers');
+      const res = await axios.get(`${baseUrl}/drivers`);
       setDrivers(res.data);
     } catch (err) {
       console.error(err);
@@ -21,7 +22,7 @@ const DriversTable = () => {
   // Toggle availability and update state immediately
   const handleToggle = async (driver) => {
     try {
-      const res = await axios.patch(`http://localhost:5000/api/drivers/${driver.id}`, {
+      const res = await axios.patch(`${baseUrl}/drivers/${driver.id}`, {
         is_available: !driver.is_available
       });
       // Update driver in state instantly
@@ -35,7 +36,7 @@ const DriversTable = () => {
   // Update name and state immediately
   const handleNameChange = async (driver, newName) => {
     try {
-      const res = await axios.patch(`http://localhost:5000/api/drivers/${driver.id}`, { name: newName });
+      const res = await axios.patch(`${baseUrl}/drivers/${driver.id}`, { name: newName });
       setDrivers(drivers.map(d => d.id === driver.id ? res.data : d));
     } catch (err) {
       console.error("Error updating name:", err);
@@ -44,7 +45,7 @@ const DriversTable = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/drivers/${id}`);
+      await axios.delete(`${baseUrl}/drivers/${id}`);
       setDrivers(drivers.filter(d => d.id !== id));
     } catch (err) {
       console.error(err);

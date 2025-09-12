@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
+const baseUrl = process.env.REACT_APP_BACKEND_URL;
 const Matches = () => {
   const [matches, setMatches] = useState([]);
   const [error, setError] = useState('');
@@ -9,7 +10,7 @@ const Matches = () => {
   const fetchMatches = async () => {
     try {
       // Fetch matches from backend
-      const res = await axios.get('http://localhost:5000/api/match');
+      const res = await axios.get(`${baseUrl}/match`);
       setMatches(res.data.matches || []);
       setError('');
     } catch (err) {
